@@ -246,15 +246,7 @@ class _SchemaEditorState extends State<SchemaEditor> {
           final idx = _settings.schemas.indexWhere(
             (e) => e.uuid == _schema?.uuid,
           );
-
-          var uuid = "";
-          if (_schema != null) {
-            uuid = _schema!.uuid;
-            _settings.schemas.removeWhere((e) => e.uuid == _schema?.uuid);
-          } else {
-            uuid = _uuidgen.v7();
-          }
-
+          final uuid = _schema != null ? _schema!.uuid : _uuidgen.v7();
           final ns = Schema(
             uuid,
             _name!.trim(),

@@ -15,6 +15,7 @@ final _i18ns = (
   Version: i18n.add("Version {ver}"),
   License: i18n.add("License {lic}"),
   Description: i18n.add(_desc),
+  AdvancedSettings: i18n.add("Advanced Settings"),
 );
 final AboutI18ns = _i18ns;
 
@@ -71,7 +72,7 @@ class AboutPage extends StatelessWidget {
                       children: [
                         TextButton.icon(
                           onPressed: () => launchUrl(
-                            Uri.parse('http://github.com/suruiran/bu'),
+                            Uri.parse('https://github.com/suruiran/bu'),
                             mode: LaunchMode.externalApplication,
                           ),
                           icon: const Icon(Icons.open_in_new, size: 16),
@@ -104,7 +105,7 @@ class AboutPage extends StatelessWidget {
                         await update(result);
                       },
                       icon: const Icon(Icons.settings, size: 16),
-                      label: const Text('Advanced Settings'),
+                      label: I18nText(_i18ns.AdvancedSettings),
                     ),
                     exportI18nsBtns(),
                   ],

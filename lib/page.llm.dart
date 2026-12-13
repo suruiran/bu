@@ -13,6 +13,7 @@ final _llmi18ns = (
   ),
   AskLLM: i18n.add("Ask LLM"),
   AskLLMFailed: i18n.add("Ask LLM failed"),
+  PromptCoped: i18n.add("Prompt copied, paste to ask"),
 );
 final AskLLMI18ns = _llmi18ns;
 
@@ -83,13 +84,16 @@ extension _PageLLm on _HomePageState {
       return;
     }
 
-    await Clipboard.setData(ClipboardData(text: prompt));
-
     final query = _settings!.llmConfig.query.trim();
     if (query.isNotEmpty && query != "-") {
       final qm = Map.fromEntries(url.queryParameters.entries);
       qm[query] = prompt;
       url = url.replace(queryParameters: qm);
+    } else {
+      await Clipboard.setData(ClipboardData(text: prompt));
+      if (mounted) {
+        notify(context, FlutterI18n.translate(context, _llmi18ns.PromptCoped));
+      }
     }
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
       if (!mounted) return;

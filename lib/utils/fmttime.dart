@@ -53,7 +53,7 @@ const _dddd = [
 class _DefaultDatetimeI18nImpl extends IDatetimeI18nImpl {
   @override
   String meridiem(int hour, String placeholder) {
-    final isAM = hour < 13;
+    final isAM = hour < 12;
     return placeholder == "a" ? (isAM ? "am" : "pm") : (isAM ? "AM" : "PM");
   }
 

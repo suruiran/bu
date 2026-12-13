@@ -27,6 +27,21 @@ bool FlutterWindow::OnCreate() {
   RegisterPlugins(flutter_controller_->engine());
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
+  HWND hwnd = GetHandle();
+  RECT window_rect;
+  GetWindowRect(hwnd, &window_rect);
+  int width = window_rect.right - window_rect.left;
+  int height = window_rect.bottom - window_rect.top;
+  HMONITOR monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+  MONITORINFO monitor_info = {};
+  monitor_info.cbSize = sizeof(MONITORINFO);
+  if (GetMonitorInfo(monitor, &monitor_info)) {
+    RECT work_area = monitor_info.rcWork;
+    int x = work_area.left + (work_area.right - work_area.left - width) / 2;
+    int y = work_area.top + (work_area.bottom - work_area.top - height) / 2;
+    SetWindowPos(hwnd, nullptr, x, y, 0, 0, SWP_NOZORDER | SWP_NOSIZE | SWP_NOACTIVATE);
+  }
+
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
     this->Show();
   });
@@ -67,8 +82,10 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
       break;
     case WM_GETMINMAXINFO:
       MINMAXINFO* mmi = reinterpret_cast<MINMAXINFO*>(lparam);
-      mmi->ptMinTrackSize.x = 360; 
-      mmi->ptMinTrackSize.y = 360; 
+      UINT dpi = FlutterDesktopGetDpiForHWND(hwnd);
+      double scale_factor = dpi / 96.0;
+      mmi->ptMinTrackSize.x = static_cast<LONG>(640 * scale_factor); 
+      mmi->ptMinTrackSize.y = static_cast<LONG>(360 * scale_factor);; 
       break;
   }
 

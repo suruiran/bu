@@ -482,17 +482,19 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
         floatingActionButton: IconButton(
-          onPressed: () {
-            if (_settings == null || _settingsNotifier == null) return;
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => AboutPage(
-                  settingsvn: _settingsNotifier!,
-                  update: _changeSettings,
-                ),
-              ),
-            );
-          },
+          onPressed: (_doing || _loading)
+              ? null
+              : () {
+                  if (_settings == null || _settingsNotifier == null) return;
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => AboutPage(
+                        settingsvn: _settingsNotifier!,
+                        update: _changeSettings,
+                      ),
+                    ),
+                  );
+                },
           icon: const Icon(Icons.info_outline),
         ),
       ),
